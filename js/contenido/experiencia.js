@@ -11,8 +11,13 @@ DATA.exp = {
     S("Captura de la interfaz",       "assets/unity/unity-interfaz-01", "16/9")
   ],
 
-  // Para activar el video, escribe la ruta en src. Ejemplo: "assets/videos/demo-unity.mp4"
-  video: { label: "Video o demostración jugable", src: "", ar: "16/9" },
+  // Video de la experiencia: ruta relativa al index.html (sin espacios al final)
+  video: {
+    label: "Video de la experiencia",
+    src: "assets/videos/Pal Chito Demo Com.mp4",
+    caption: "Recorrido por la experiencia en Unity",
+    ar: "16/9"
+  },
 
   // Enlace a la demo jugable (déjalo vacío si aún no existe)
   demoUrl: ""

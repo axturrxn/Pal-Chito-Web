@@ -73,6 +73,6 @@ DATA.etapas = [
     t: "Implementación y pruebas",
     txt: "Interacción, recolección de materiales, ensamblaje de la máscara y pruebas.",
     estado: "en-desarrollo",
-    imgs: [ S("Video de pruebas", "assets/videos/Demo Pal Chito.mp4", "16/9") ]
+    imgs: [ S("Video de pruebas", "assets/videos/Pal Chito Demo Com.mp4", "16/9") ]
   }
 ];

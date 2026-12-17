@@ -264,7 +264,7 @@ const PAGINAS = {
     const botonDemo = x.demoUrl
       ? `<p><br>${boton(x.demoUrl, "Abrir demostración")}</p>`
       : "";
-    const demo = seccion("Demostración", aviso + media({ ...x.video, video: 1 }) + botonDemo);
+    const demo = seccion("Demostración", aviso + media({ video: 1, label: "Video de la experiencia", ...x.video }) + botonDemo);
 
     return encabezado("Experiencia interactiva", "El proyecto en Unity.") + sobre + capturas + demo;
   },
