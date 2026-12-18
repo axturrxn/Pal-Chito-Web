@@ -4,7 +4,7 @@ DATA.taller = [
   {
     t: "Vista general",
     txt: "Panorama completo del taller.",
-    imgs: [ S("Vista general del taller", "assets/unity/Vista general.png", "16/9") ]
+    imgs: [ S("Vista general del taller", "assets/unity/Vista general.jpg", "16/9") ]
   },
   {
     t: "Interior: las cuatro paredes",
@@ -40,37 +40,36 @@ DATA.taller = [
     t: "Galería de assets",
     txt: "Cada asset por separado.",
     imgs: [
-      S("Asset 1", "assets/unity/Agave1.png", "1/1"),
-      S("Asset 2", "assets/unity/Arbol columnar.png", "1/1"),
-      S("Asset 3", "assets/unity/Arbol low poly.png", "1/1"),
-      S("Asset 4", "assets/unity/Bugambilias.png", "1/1"),
-      S("Asset 5", "assets/unity/Cedro rojo.png", "1/1"),
-      S("Asset 6", "assets/unity/Cordyles.png", "1/1"),
-      S("Asset 7", "assets/unity/Helecho.png", "1/1"),
-      S("Asset 8", "assets/unity/Ixora.png", "1/1"),
-      S("Asset 9", "assets/unity/Mesa arte1.png", "1/1"),
-      S("Asset 10", "assets/unity/Mesa.png", "1/1"),
-      S("Asset 11", "assets/unity/Pabellon.png", "1/1"),
-      S("Asset 12", "assets/unity/Palma.png", "1/1"),
-      S("Asset 13", "assets/unity/Puerta.png", "1/1"),
-      S("Asset 14", "assets/unity/Suculenta.png", "1/1"),
-      S("Asset 15", "assets/unity/Unity.png", "1/1"),
+      S("Agave", "assets/unity/Agave1.png", "1/1"),
+      S("Árbol columnar", "assets/unity/Arbol columnar.png", "1/1"),
+      S("Árbol low poly", "assets/unity/Arbol low poly.png", "1/1"),
+      S("Bugambilias", "assets/unity/Bugambilias.png", "1/1"),
+      S("Cedro rojo", "assets/unity/Cedro rojo.png", "1/1"),
+      S("Cordyline", "assets/unity/Cordyles.png", "1/1"),
+      S("Helecho", "assets/unity/Helecho.png", "1/1"),
+      S("Ixora", "assets/unity/Ixora.png", "1/1"),
+      S("Mesa de arte", "assets/unity/Mesa arte1.png", "1/1"),
+      S("Mesa", "assets/unity/Mesa.png", "1/1"),
+      S("Pabellón", "assets/unity/Pabellon.png", "1/1"),
+      S("Palma", "assets/unity/Palma.png", "1/1"),
+      S("Puerta", "assets/unity/Puerta.png", "1/1"),
+      S("Suculenta", "assets/unity/Suculenta.png", "1/1"),
     ]
   },
   {
     t: "Bocetos y vistas ortográficas",
     txt: "Del dibujo al modelo.",
     imgs: [
-      S("Boceto",            "assets/unity/Helecho1.png","4/3"),
-      S("Vista ortográfica", "assets/ortograficas/Helecho low poly.png", "4/3")
+      S("Helecho en Unity", "assets/unity/Helecho1.png","4/3"),
+      S("Vista ortográfica", "assets/ortograficas/Helecho low poly.jpg", "4/3")
     ]
   },
   {
     t: "Referencia, modelo y resultado",
     txt: "Comparaciones lado a lado.",
     imgs: [
-      S("Referencia",      "assets/ortograficas/Pabellon Hoctagonal.png", "4/3"),
-      S("Modelo",          "assets/referencias/Pabellon SS.PNG","4/3"),
+      S("Referencia",      "assets/ortograficas/Pabellon Hoctagonal.jpg", "4/3"),
+      S("Modelo",          "assets/referencias/Pabellon SS.png","4/3"),
       S("Resultado final", "assets/unity/Pabellon.png","4/3")
     ]
   }

@@ -8,9 +8,9 @@ DATA.etapas = [
     txt: "Referencias visuales y culturales sobre talleres artesanales y máscaras de Parachico.",
     estado: "completado",
     imgs: [ 
-      S("Referencia o moodboard", "assets/referencias/Mascara.jpg", "4/3"), 
-      S("Referencia o moodboard", "assets/referencias/Mesa.jpg", "4/3"),
-      S("Referencia o moodboard", "assets/referencias/Silla y mueble.jpg", "4/3") 
+      S("Referencia: máscara", "assets/referencias/Mascara.jpg", "4/3"), 
+      S("Referencia: mesa", "assets/referencias/Mesa.jpg", "4/3"),
+      S("Referencia: silla y mueble", "assets/referencias/Silla y mueble.jpg", "4/3") 
     ]
   },
   {
@@ -19,8 +19,11 @@ DATA.etapas = [
     txt: "Primeras ideas del taller, su distribución y su atmósfera.",
     estado: "completado",
     imgs: [ 
-      S("Boceto del taller", "assets/bocetos/Idea mueble.jpeg", "4/3"), 
-      S("Boceto del taller", "assets/bocetos/Idea mascara.jpeg", "4/3"),
+      S("Idea de mueble", "assets/bocetos/Idea mueble.jpeg", "4/3"), 
+      S("Idea de máscara", "assets/bocetos/Idea mascara.jpeg", "4/3"),
+      S("Boceto del taller", "assets/bocetos/Taller.jpeg", "4/3"),
+      S("Boceto de mueble", "assets/bocetos/Mueble3.jpeg", "4/3"),
+      S("Boceto de mueble", "assets/bocetos/Mueble2.jpeg", "4/3"),
     ]
   },
   {
@@ -29,7 +32,7 @@ DATA.etapas = [
     txt: "Vistas de frente, lateral y superior para guiar el modelado.",
     estado: "completado",
     imgs: [ 
-      S("Vistas ortográficas de la máscara", "assets/ortograficas/Taller vistas.png", "4/3") 
+      S("Vistas ortográficas del taller", "assets/ortograficas/Taller vistas.jpg", "4/3") 
     ]
   },
   {
@@ -38,9 +41,9 @@ DATA.etapas = [
     txt: "Máscara, mobiliario, herramientas y elementos decorativos.",
     estado: "en-desarrollo",
     imgs: [ 
-      S("Boceto del taller", "assets/bocetos/Taller.jpeg", "4/3"), 
-      S("Boceto del taller", "assets/bocetos/Mueble3.jpeg", "4/3"),
-      S("Boceto del taller", "assets/bocetos/Mueble2.jpeg", "4/3") 
+      S("Mesa de trabajo modelada", "assets/unity/Mesa arte.png", "4/3"),
+      S("Puerta modelada", "assets/unity/Puerta.png", "4/3"),
+      S("Pabellón modelado", "assets/unity/Pabellon.png", "4/3") 
     ]
   },
   {
@@ -49,9 +52,10 @@ DATA.etapas = [
     txt: "Materiales y texturas de cada pieza.",
     estado: "completado",
     imgs: [ 
-      S("Captura de texturas", "assets/texturas/forrest_ground_01_diff_4k.jpg", "4/3"),
-      S("Captura de texturas", "assets/texturas/red_brick_pavers_diff_4k.jpg", "4/3"),
-      S("Captura de texturas", "assets/texturas/yellow_stone_wall_diff_4k.jpg", "4/3") 
+      S("Textura de suelo de bosque", "assets/texturas/forrest_ground_01_diff_4k.jpg", "4/3"),
+      S("Textura de ladrillo rojo", "assets/texturas/red_brick_pavers_diff_4k.jpg", "4/3"),
+      S("Textura de muro amarillo", "assets/texturas/yellow_stone_wall_diff_4k.jpg", "4/3"),
+      S("Texturas aplicadas en el modelo", "assets/unity/Pared1.png", "4/3") 
       ]
   },
   {

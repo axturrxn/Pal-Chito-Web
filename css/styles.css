@@ -18,26 +18,38 @@
 
 /* ========== 1. VARIABLES Y TEMAS ========== */
 :root {
-  /* Colores base */
-  --nogal:    #263338;   /* cabecera, pie y respaldo de los fondos */
+  /* Colores base (cálidos, de la paleta de la presentación) */
+  --nogal:    #2B1D16;   /* cabecera, pie y respaldo de los fondos: marrón oscuro */
   --papel:    #FFFFFF;   /* blanco fijo (texto sobre fondos oscuros) */
   --lienzo:   #FFFFFF;   /* fondo general de la página (cambia con el tema) */
-  --sup:      #FAF5F0;   /* superficies: tarjetas, secciones alternas */
-  --tinta:    #263338;   /* texto principal */
-  --suave:    #68716E;   /* texto secundario */
-  --suave-os: #F3E7DF;   /* texto secundario sobre fondo oscuro */
-  --linea:    #E7D8CF;   /* bordes y divisores */
+  --sup:      #F5E8CC;   /* Crema: superficies, tarjetas, secciones alternas */
+  --tinta:    #2B1D16;   /* texto principal */
+  --suave:    #6B5A4E;   /* texto secundario */
+  --suave-os: #F5E8CC;   /* texto secundario sobre fondo oscuro */
+  --linea:    #E0CDA3;   /* bordes y divisores */
 
-  /* Paleta */
-  --cobalto:  #91A88F;
-  --verde:    #91A88F;
-  --magenta:  #D83D58;
-  --rojo:     #D87979;
-  --azafran:  #E9B99D;
-  --madera:   #E9B99D;
+  /* Paleta de la presentación */
+  --terracota: #C96F4A;
+  --amarillo-c:#F2C14E;  /* Amarillo cálido */
+  --turquesa:  #4FA7A1;
+  --crema:     #F5E8CC;
+  --verde-hoja:#6E9B62;
+  --amarillo:  #FFC20E;
+  --rojo-vivo: #F52C48;
+  --celeste:   #13B5E9;
+  --lima:      #75C927;
+  --naranja:   #FF781B;
 
-  /* Velo sobre las fotos (valores RGB de --nogal) */
-  --velo: 38, 51, 56;
+  /* Alias que usa el resto de la hoja */
+  --cobalto:  var(--turquesa);
+  --verde:    var(--verde-hoja);
+  --magenta:  var(--terracota);   /* acento principal: botones, marcas */
+  --rojo:     var(--rojo-vivo);
+  --azafran:  var(--amarillo-c);
+  --madera:   var(--amarillo-c);
+
+/* Velo sobre las fotos (valores RGB de --nogal) */
+  --velo: 43, 29, 22;
 
   /* Tipografías */
   --tit: "Bricolage Grotesque", system-ui, sans-serif;
@@ -49,15 +61,31 @@
 /* El tema lo pone pagina.js en <html data-tema="light|dark"> */
 html[data-tema="light"] {
   color-scheme: light;
+  /* Barra superior */
+  --top-bg:     #F5E8CC;
+  --top-fg:     #2B1D16;
+  --top-acento: #C96F4A;
+  --top-hover:  #2B1D161a;
+  --top-borde:  #2B1D1659;
+  --top-linea:  #E0CDA3;
+  --top-suave:  #6B5A4E;
 }
 
 html[data-tema="dark"] {
   color-scheme: dark;
-  --lienzo: #1B2427;
-  --sup:    #243136;
-  --tinta:  #EEE7E1;
-  --suave:  #A9B4B1;
-  --linea:  #38474D;
+  /* Barra superior */
+  --top-bg:     #2B1D16;
+  --top-fg:     #FFFFFF;
+  --top-acento: #F2C14E;
+  --top-hover:  #ffffff1f;
+  --top-borde:  #fff6;
+  --top-linea:  #4A362B;
+  --top-suave:  #F5E8CC;
+  --lienzo: #1F1511;
+  --sup:    #2A1D17;
+  --tinta:  #F5E8CC;
+  --suave:  #C4B39C;
+  --linea:  #4A362B;
 }
 
 
@@ -93,8 +121,9 @@ p {
 }
 
 a {
-  color: var(--cobalto);
+  color: #2F7E79;
 }
+:where(html[data-tema="dark"]) a { color: var(--turquesa); }
 
 /* Foco visible (teclado): verde sobre fondo claro, durazno sobre fondo oscuro */
 :focus-visible {
@@ -149,9 +178,11 @@ a {
 .top {
   position: sticky;
   top: 0;
-  background: var(--nogal);
-  color: #fff;
+  background: var(--top-bg);
+  color: var(--top-fg);
+  border-bottom: 1px solid var(--top-linea);
   z-index: 5;
+  transition: background .25s ease, color .25s ease, transform .3s ease;
 }
 
 .bar {
@@ -167,7 +198,7 @@ a {
   display: flex;
   align-items: center;
   gap: .6rem;
-  color: #fff;
+  color: var(--top-fg);
   text-decoration: none;
   font-family: var(--tit);
   font-weight: 700;
@@ -175,7 +206,7 @@ a {
 }
 .brand small {
   font-weight: 500;
-  color: var(--azafran);
+  color: var(--top-acento);
   font-size: .9rem;
 }
 .brand img {
@@ -190,17 +221,17 @@ a {
   flex-wrap: wrap;
 }
 #nav a {
-  color: #fff;
+  color: var(--top-fg);
   text-decoration: none;
   padding: .4rem .7rem;
   border-radius: 4px;
   font: 500 .95rem var(--tit);
 }
 #nav a:hover {
-  background: #ffffff1f;
+  background: var(--top-hover);
 }
 #nav a[aria-current=page] {
-  box-shadow: inset 0 -3px var(--azafran);  /* subrayado de la página actual */
+  box-shadow: inset 0 -3px var(--top-acento);  /* subrayado de la página actual */
 }
 
 /* Botones de la derecha: tema (siempre) y hamburguesa (solo móvil) */
@@ -217,22 +248,22 @@ a {
   height: 40px;
   padding: 0;
   background: none;
-  color: #fff;
-  border: 1px solid #fff6;
+  color: var(--top-fg);
+  border: 1px solid var(--top-borde);
   border-radius: 4px;
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
 }
 .tema:hover {
-  background: #ffffff1f;
+  background: var(--top-hover);
 }
 
 .burger {
   display: none;
   background: none;
-  color: #fff;
-  border: 1px solid #fff6;
+  color: var(--top-fg);
+  border: 1px solid var(--top-borde);
   border-radius: 4px;
   padding: .4rem .8rem;
   font: inherit;
@@ -251,7 +282,8 @@ a {
     right: 0;
     top: 64px;
     flex-direction: column;
-    background: var(--nogal);
+    background: var(--top-bg);
+    border-bottom: 1px solid var(--top-linea);
     padding: .5rem 1.25rem 1rem;
   }
   #nav.abierto {
@@ -274,7 +306,7 @@ body[data-pagina="cultura"]     { --hero-img: url("../assets/referencias/Parachi
 body[data-pagina="proceso"],
 body[data-pagina="experiencia"] { --hero-img: url("../assets/referencias/Silla%20y%20mueble.jpg"); --hero-pos: 100% 85%; }
 body[data-pagina="taller"]      { --hero-img: url("../assets/unity/Patio%20toma.png");         --hero-pos: 10% 15%; }
-body[data-pagina="creditos"]    { --hero-img: url("../assets/logos/Carmesi%20Logo%201.png");   --hero-pos: 100% 85%; }
+body[data-pagina="creditos"]    { --hero-img: none; }
 
 
 /* --- 5.2 Base común: portada (.hero) y encabezado interno (.phead) --- */
@@ -417,26 +449,22 @@ body[data-pagina="creditos"]    { --hero-img: url("../assets/logos/Carmesi%20Log
   }
 
   body[data-pagina="inicio"] .hero {
-    background-image: linear-gradient(rgba(38,51,56,.5), rgba(38,51,56,.5)), url("../assets/unity/Patio%20arbol.png");
+    background-image: linear-gradient(rgba(43,29,22,.5), rgba(43,29,22,.5)), url("../assets/unity/Patio%20arbol.png");
     background-position: center, 50% 40%;
   }
   body[data-pagina="proyecto"] .phead,
   body[data-pagina="cultura"] .phead {
-    background-image: linear-gradient(rgba(38,51,56,.5), rgba(38,51,56,.5)), url("../assets/referencias/Parachicos.jpeg");
+    background-image: linear-gradient(rgba(43,29,22,.5), rgba(43,29,22,.5)), url("../assets/referencias/Parachicos.jpeg");
     background-position: center, 100% 25%;
   }
   body[data-pagina="proceso"] .phead,
   body[data-pagina="experiencia"] .phead {
-    background-image: linear-gradient(rgba(38,51,56,.5), rgba(38,51,56,.5)), url("../assets/referencias/Silla%20y%20mueble.jpg");
+    background-image: linear-gradient(rgba(43,29,22,.5), rgba(43,29,22,.5)), url("../assets/referencias/Silla%20y%20mueble.jpg");
     background-position: center, 100% 85%;
   }
   body[data-pagina="taller"] .phead {
-    background-image: linear-gradient(rgba(38,51,56,.5), rgba(38,51,56,.5)), url("../assets/unity/Patio%20toma.png");
+    background-image: linear-gradient(rgba(43,29,22,.5), rgba(43,29,22,.5)), url("../assets/unity/Patio%20toma.png");
     background-position: center, 10% 15%;
-  }
-  body[data-pagina="creditos"] .phead {
-    background-image: linear-gradient(rgba(38,51,56,.5), rgba(38,51,56,.5)), url("../assets/logos/Carmesi%20Logo%201.png");
-    background-position: center, 100% 85%;
   }
 }
 
@@ -505,7 +533,7 @@ img[data-zoom] {
   padding: 1rem;
   border: 2px dashed var(--madera);
   border-radius: 4px;
-  background: repeating-linear-gradient(45deg, #0000 0 10px, #c2185b14 10px 11px);
+  background: repeating-linear-gradient(45deg, #0000 0 10px, #C96F4A14 10px 11px);
   color: var(--madera);
   font-family: var(--tit);
 }
@@ -514,8 +542,8 @@ img[data-zoom] {
   word-break: break-all;
 }
 .hero .ph {
-  color: #ffd34d;
-  border-color: #ffd34d;
+  color: #F2C14E;
+  border-color: #F2C14E;
 }
 
 /* Galería */
@@ -565,8 +593,8 @@ img[data-zoom] {
   font: 700 .8rem var(--tit);
   background: var(--linea);
 }
-.badge.en-desarrollo { background: var(--azafran); color: #263338; }
-.badge.completado    { background: #0a7a4a; color: #fff; }
+.badge.en-desarrollo { background: var(--azafran); color: #2B1D16; }
+.badge.completado    { background: var(--verde-hoja); color: #1F1511; }
 
 /* Línea de tiempo */
 .tl {
@@ -893,7 +921,7 @@ img[data-zoom] {
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(38, 51, 56, .85);
+  background: rgba(43, 29, 22, .85);
   color: #fff;
   padding: 6px 12px;
   border-radius: 20px;
@@ -1087,4 +1115,365 @@ img[data-zoom] {
   .visor-controles button:hover {
     transform: none;
   }
+}
+
+
+/* ========== PROYECTO: bloques "Sobre el proyecto" como tarjetas ========== */
+body[data-pagina="proyecto"] .cols {
+  counter-reset: bloque;
+  gap: 1.5rem;
+}
+body[data-pagina="proyecto"] .cols > div {
+  counter-increment: bloque;
+  --acento: var(--rojo);
+  position: relative;
+  padding: 2.75rem 1.5rem 1.5rem;
+  background: var(--sup);
+  border: 1px solid var(--linea);
+  border-top: 5px solid var(--acento);
+  border-radius: 14px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+body[data-pagina="proyecto"] .cols > div:nth-child(5n+2) { --acento: var(--azafran); }
+body[data-pagina="proyecto"] .cols > div:nth-child(5n+3) { --acento: var(--verde); }
+body[data-pagina="proyecto"] .cols > div:nth-child(5n+4) { --acento: var(--magenta); }
+body[data-pagina="proyecto"] .cols > div:nth-child(5n+5) { --acento: var(--cobalto); }
+
+/* número grande de fondo */
+body[data-pagina="proyecto"] .cols > div::before {
+  content: "0" counter(bloque);
+  position: absolute;
+  top: .6rem;
+  right: 1rem;
+  font: 700 2.6rem/1 var(--tit);
+  color: var(--acento);
+  opacity: .45;
+}
+body[data-pagina="proyecto"] .cols > div h3 {
+  margin: 0 0 .6rem;
+  padding-right: 3.5rem;      /* deja libre el número */
+}
+body[data-pagina="proyecto"] .cols > div p { margin: 0; }
+
+@media (hover: hover) {
+  body[data-pagina="proyecto"] .cols > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(var(--velo), .15);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-pagina="proyecto"] .cols > div { transition: none; }
+}
+
+/* Barra superior en tema claro: foco y logo legibles sobre fondo claro */
+html[data-tema="light"] .top :focus-visible { outline-color: var(--top-acento); }
+html[data-tema="light"] .brand img { filter: invert(1); }
+
+/* Pie de página: sigue el tema claro/oscuro igual que la barra superior */
+#pie {
+  background: var(--top-bg);
+  color: var(--top-fg);
+  border-top: 1px solid var(--top-linea);
+  transition: background .25s ease, color .25s ease;
+}
+#pie a { color: var(--top-fg); }
+#pie a:hover { color: var(--top-acento); }
+.pie-marca span,
+.pie-columna h3 { color: var(--top-acento); }
+.pie-proximamente,
+.pie-instituciones > span,
+.pie-inferior p { color: var(--top-suave); }
+.pie-instituciones { border-color: var(--top-linea); }
+html[data-tema="light"] #pie :focus-visible { outline-color: var(--top-acento); }
+html[data-tema="light"] .pie-logos .media img { border: 1px solid var(--top-linea); }
+
+/* Botón de tema: icono de línea que gira al cambiar */
+.tema svg { display: block; transition: transform .35s ease; }
+.tema:hover svg { transform: rotate(18deg); }
+@media (prefers-reduced-motion: reduce) { .tema svg { transition: none; } }
+.tema .acento { fill: var(--top-acento); fill-opacity: .85; }
+
+
+/* ========== CARRUSEL (galería destacada del inicio) ========== */
+.carrusel { outline-offset: 6px; }
+.car-escena {
+  position: relative;
+  height: clamp(240px, 42vw, 400px);
+  overflow-x: clip;              /* recorta a los lados, deja ver las sombras abajo */
+  overflow-y: visible;
+  width: 100vw;                  /* ancho completo: las fotos laterales llegan al borde */
+  margin-left: calc(50% - 50vw);
+}
+.car-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(440px, 68%);
+  translate: 0 -50%;
+  transition: transform .45s cubic-bezier(.3,.7,.2,1), opacity .35s ease, filter .35s ease;
+  cursor: pointer;
+}
+.car-item .media { margin: 0; }
+.car-item img,
+.car-item .ph {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(var(--velo), .28);
+  transition: box-shadow .3s ease;
+}
+.car-item:not(.activa) { filter: brightness(.72) saturate(.85); }
+.car-item:not(.activa):hover { filter: brightness(.9) saturate(1); }
+.car-item.activa { cursor: zoom-in; }
+
+/* La central crece un poco más al pasar el mouse */
+@media (hover: hover) {
+  .car-item.activa img { transition: transform .3s ease, box-shadow .3s ease; }
+  .car-item.activa:hover img {
+    transform: scale(1.04);
+    box-shadow: 0 20px 44px rgba(var(--velo), .38);
+  }
+}
+
+/* Flechas redondas debajo */
+.car-ctrl {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.car-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.car-btn:hover {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: #fff;
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .car-item, .car-item img, .car-btn { transition: none; }
+}
+
+body { overflow-x: clip; }
+
+
+/* ========== ALINEACIÓN DE TEXTOS (izquierda / centro / derecha) ==========
+   app.js pone data-alinea en cada sección y en el encabezado de cada página.
+   Solo mueve títulos, párrafos y botones; tarjetas y galerías no cambian. */
+.sec .wrap > p { max-width: 68ch; }
+.sec[data-alinea="centro"] .wrap > :is(h2, p) { text-align: center; }
+.sec[data-alinea="der"]    .wrap > :is(h2, p) { text-align: right; }
+
+.sec[data-alinea="centro"] .wrap > p { margin-inline: auto; }
+.sec[data-alinea="der"]    .wrap > p { margin-left: auto; }
+
+/* botones y chips */
+.sec[data-alinea="centro"] .wrap > ul.chips { justify-content: center; }
+.sec[data-alinea="der"]    .wrap > ul.chips { justify-content: flex-end; }
+.sec[data-alinea] .wrap > .btn { display: block; width: fit-content; }
+.sec[data-alinea="centro"] .wrap > .btn { margin-inline: auto; }
+.sec[data-alinea="der"]    .wrap > .btn { margin-left: auto; }
+.sec[data-alinea="der"]    .wrap > p:has(> .btn) { text-align: right; }
+.sec[data-alinea="centro"] .wrap > p:has(> .btn) { text-align: center; }
+
+/* encabezados de página (.phead) */
+.phead .wrap > p { max-width: 60ch; }
+.phead[data-alinea="centro"] .wrap { text-align: center; }
+.phead[data-alinea="centro"] .wrap > p { margin-inline: auto; }
+.phead[data-alinea="centro"] h1::after { margin-inline: auto; }
+.phead[data-alinea="der"] .wrap { text-align: right; }
+.phead[data-alinea="der"] .wrap > p { margin-left: auto; }
+.phead[data-alinea="der"] h1::after { margin-left: auto; }
+
+
+/* ========== TIPOGRAFÍA ==========
+   - Títulos importantes (h1, h2): Fraunces, serif cálida y con carácter
+   - Subtítulos (h3, frase bajo el título, palabra destacada): Playfair Display cursiva
+     (cursiva elegante y fácil de leer)
+   - Menú, botones y etiquetas: Bricolage Grotesque (sin cambios)
+   - Texto corrido: Literata (sin cambios) */
+:root {
+  --disp: "Fraunces", Georgia, serif;
+  --cur:  "Playfair Display", Georgia, serif;
+}
+h1, h2 {
+  font-family: var(--disp);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.08;
+}
+h3 {
+  font-family: var(--cur);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 1.35rem;
+}
+.phead p {
+  font-family: var(--cur);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+.hero h1 em {
+  font-family: var(--cur);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.pie-marca, .brand { font-family: var(--tit); }
+
+
+/* ========== REVISIÓN GENERAL ========== */
+
+/* Galerías: fotos más grandes (una sola foto = ancha; muchas = miniaturas cuadradas) */
+.gal {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  max-width: none;
+  gap: 16px;
+}
+.gal:has(> :only-child) { max-width: 780px; }
+.gal > :only-child img,
+.gal > :only-child .ph { aspect-ratio: 16 / 9; }
+.gal.gal-peq {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+}
+.gal.gal-peq img,
+.gal.gal-peq .ph { aspect-ratio: 1 / 1; }
+
+/* Recuadro "Próximamente" (sin rutas internas) */
+.ph { align-content: center; text-align: center; }
+.ph b { display: block; font-family: var(--cur); font-style: italic; font-weight: 600; font-size: 1.15rem; }
+.ph small { display: block; margin-top: .3rem; opacity: .85; }
+
+/* Sin aro alrededor del título al cambiar de página */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible,
+.phead h1:focus-visible,
+.hero h1:focus-visible { outline: none; }
+
+/* Inicio: resumen de avance */
+.progreso-barra {
+  height: 14px;
+  max-width: 520px;
+  border-radius: 999px;
+  background: var(--linea);
+  overflow: hidden;
+  margin: 1.2rem 0 .5rem;
+}
+.progreso-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg,
+    var(--rojo) 0 24px, var(--azafran) 24px 48px,
+    var(--verde) 48px 72px, var(--magenta) 72px 96px);
+}
+.progreso-texto { margin: 0 0 1.4rem; font-family: var(--tit); }
+.sec[data-alinea="centro"] .progreso { text-align: center; }
+.sec[data-alinea="centro"] .progreso-barra { margin-inline: auto; }
+.sec[data-alinea="der"] .progreso { text-align: right; }
+.sec[data-alinea="der"] .progreso-barra { margin-left: auto; }
+
+/* Proyecto: significado del nombre */
+.nombre-lead {
+  font-family: var(--cur);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.55;
+  max-width: 62ch;
+  padding-left: 1.1rem;
+  border-left: 5px solid var(--rojo);
+  margin: 0 0 2rem;
+}
+body[data-pagina="proyecto"] .cols.nombre > div { padding-top: 1.75rem; }
+body[data-pagina="proyecto"] .cols.nombre > div::before { content: none; }
+
+/* Menú y marca en celular */
+.burger { font-family: var(--tit); }
+@media (max-width: 480px) {
+  .brand small { display: none; }
+}
+
+.sec[data-alinea="centro"] .progreso-texto { text-align: center; }
+.sec[data-alinea="der"] .progreso-texto { text-align: right; }
+
+
+/* Franja festiva: usa los colores vivos de la paleta */
+.progreso-barra span {
+  background: repeating-linear-gradient(90deg,
+    var(--terracota) 0 24px, var(--amarillo-c) 24px 48px,
+    var(--turquesa) 48px 72px, var(--verde-hoja) 72px 96px,
+    var(--rojo-vivo) 96px 120px);
+}
+.sec[data-alinea="centro"] .progreso-texto { max-width: 520px; margin-inline: auto; }
+
+
+/* Créditos: logo de Carmesí Studio (con su fondo blanco) difuminado, como en las demás páginas */
+body[data-pagina="creditos"] .phead { background: #fff; }
+body[data-pagina="creditos"] .phead::before {
+  content: "";
+  inset: -24px;
+  background: url("../assets/logos/Carmesi%20Logo%201.png") no-repeat center / auto 130%;
+  filter: blur(5px);
+  opacity: .6;
+  z-index: -2;
+}
+body[data-pagina="creditos"] .phead::after { content: none; }
+body[data-pagina="creditos"] .phead h1,
+body[data-pagina="creditos"] .phead p {
+  color: #2B1D16;
+  text-shadow: none;
+}
+@media (max-width: 900px) {
+  body[data-pagina="creditos"] .phead::before { content: ""; background-size: auto 115%; }
+}
+
+
+/* ========== TIPOGRAFÍA OPCIÓN 2: Baloo 2 + DM Sans + Lobster Two ==========
+   Para volver a la anterior: borra este bloque y restaura el <link> de fuentes en index.html */
+:root {
+  --disp: "Baloo 2", system-ui, sans-serif;             /* títulos */
+  --cur:  "Lobster Two", Georgia, cursive;              /* subtítulos en cursiva */
+  --tit:  "DM Sans", system-ui, sans-serif;             /* menú, botones, etiquetas */
+  --txt:  "DM Sans", system-ui, sans-serif;             /* texto corrido */
+}
+body { font-size: 1.08rem; line-height: 1.7; }
+h1, h2 { font-weight: 700; letter-spacing: 0; line-height: 1.05; }
+.pie-marca, .brand { font-family: var(--disp); font-weight: 700; }
+.brand small { font-family: var(--tit); }
+h3, .phead p, .hero h1 em, .ph b {
+  font-family: var(--cur);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+h3 { font-size: 1.5rem; line-height: 1.2; }
+.phead p { font-size: 1.55rem; line-height: 1.3; font-weight: 400; }
+.hero h1 em { font-size: 1.05em; }
+.ph b { font-size: 1.3rem; }
+.nombre-lead { font-family: var(--txt); font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
+.btn, .badge, .chips, nav a { font-family: var(--tit); font-weight: 700; }
+
+
+/* Encabezado que se esconde al bajar y reaparece al subir (lo controla pagina.js) */
+.top.oculto { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .top { transition: none; }
 }

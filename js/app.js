@@ -66,11 +66,11 @@ const href = clave => clave == "inicio" ? "#/" : "#/" + clave;
    3. PIEZAS DE IMAGEN Y VIDEO
    --------------------------------------------------------------------- */
 
-// Recuadro gris que aparece cuando todavía falta la imagen
+// Recuadro que aparece cuando todavía falta la imagen (no muestra rutas internas)
 const placeholder = m => `
-  <div class="ph" style="--ar:${m.ar || "16/9"}" role="img" aria-label="Recurso pendiente: ${esc(m.label)}">
-    <b>Falta: ${esc(m.label)}</b>
-    <small>${esc(m.src)}.jpg / .png / .webp</small>
+  <div class="ph" style="--ar:${m.ar || "16/9"}" role="img" aria-label="Próximamente: ${esc(m.label)}">
+    <b>Próximamente</b>
+    <small>${esc(m.label)}</small>
   </div>`;
 
 // ¿La ruta es un video?
@@ -83,7 +83,7 @@ const media = m => {
     const contenido = m.src
       ? `<video controls preload="metadata" playsinline
                 style="width:100%; aspect-ratio:${esc(m.ar || "16/9")}; object-fit:cover"
-                src="${esc(encodeURI(m.src))}"></video>`
+                src="${esc(encodeURI(m.src))}#t=0.5"></video>`
       : placeholder(m);
     const pie = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
     return `<figure class="media">${contenido}${pie}</figure>`;
@@ -104,7 +104,64 @@ const media = m => {
 };
 
 // Cuadrícula de varias imágenes
-const galeria = lista => `<div class="gal">${lista.map(media).join("")}</div>`;
+const galeria = lista => `<div class="gal${lista.length > 6 ? " gal-peq" : ""}">${lista.map(media).join("")}</div>`;
+
+// Carrusel con foto central grande y vecinas más chicas (estilo "cover flow")
+const carrusel = (lista, etiqueta = "Galería") => `
+  <div class="carrusel" data-i="0" role="region" aria-roledescription="carrusel" aria-label="${esc(etiqueta)}" tabindex="0">
+    <div class="car-escena">
+      ${lista.map(m => `<div class="car-item">${media(m)}</div>`).join("")}
+    </div>
+    <div class="car-ctrl">
+      <button class="car-btn car-prev" type="button" aria-label="Foto anterior">&#8592;</button>
+      <button class="car-btn car-next" type="button" aria-label="Foto siguiente">&#8594;</button>
+    </div>
+  </div>`;
+
+// Coloca cada foto según su distancia a la foto activa (da la vuelta al llegar al final)
+function carruselMostrar(car, indice) {
+  const items = car.querySelectorAll(".car-item");
+  const n = items.length;
+  const activa = ((indice % n) + n) % n;
+  car.dataset.i = activa;
+  items.forEach((it, k) => {
+    let o = k - activa;
+    if (o > n / 2) o -= n;
+    if (o < -n / 2) o += n;
+    const d = Math.abs(o);
+    it.style.setProperty("--o", o);
+    it.style.zIndex = 10 - d;
+    it.style.transform = `translateX(calc(-50% + ${o * 64}%)) scale(${Math.max(1 - d * 0.17, .5)})`;
+    it.style.opacity = d > 2 ? 0 : 1;
+    it.style.pointerEvents = d > 2 ? "none" : "auto";
+    it.classList.toggle("activa", o === 0);
+    it.setAttribute("aria-hidden", d > 2 ? "true" : "false");
+  });
+}
+
+// Alineación de los textos: cada sección alterna izquierda / centro / derecha,
+// y el encabezado de cada página tiene la suya (se aplica con data-alinea y CSS)
+const ALINEA_PAGINA = {
+  proyecto: "izq", proceso: "centro", taller: "izq",
+  experiencia: "centro", cultura: "izq", creditos: "centro"
+};
+function alinearTextos(pagina) {
+  const orden = ["izq", "centro", "der"];
+  let n = 0;
+  document.querySelectorAll("#app > .sec").forEach(s => {
+    if (s.querySelector(".carrusel")) s.dataset.alinea = "centro";
+    // secciones con galerías, tarjetas o línea de tiempo: siempre a la izquierda
+    else if (s.querySelector(".gal, .cols, .tl, .equipo, .herramientas-grid, .instituciones-grid, video, .media")) s.dataset.alinea = "izq";
+    // las de solo texto alternan izquierda / centro / derecha
+    else s.dataset.alinea = orden[n++ % 3];
+  });
+  const cab = $("#app > .phead");
+  if (cab) cab.dataset.alinea = ALINEA_PAGINA[pagina] || "izq";
+}
+
+function iniciarCarruseles() {
+  document.querySelectorAll(".carrusel").forEach(car => carruselMostrar(car, 0));
+}
 
 
 /* ---------------------------------------------------------------------
@@ -179,18 +236,22 @@ const PAGINAS = {
       </section>`;
 
     const tradicion = seccion("Una tradición que inspira un taller", `
-      <p>${esc(D.cultura.tradicion)}</p>
+      <p>${esc(D.cultura.tradicion.split(". ").slice(0, 2).join(". ") + ".")}</p>
       <p>El taller 3D busca acercar ese universo artesanal con una mirada propia de diseño digital.</p>
       ${boton("#/cultura", "Ver contexto cultural")}`);
 
+    const hechas = D.etapas.filter(e => e.estado == "completado").length;
+    const total = D.etapas.length;
     const etapas = seccion("Etapas de desarrollo", `
-      <ul class="chips">
-        ${D.etapas.map(e => `<li><a href="#/proceso">${e.t} ${insignia(e.estado)}</a></li>`).join("")}
-      </ul>
+      <p>El proyecto avanza por ${total} etapas, desde la investigación hasta las pruebas en Unity.</p>
+      <div class="progreso" role="img" aria-label="${hechas} de ${total} etapas completadas">
+        <div class="progreso-barra"><span style="width:${Math.round(hechas / total * 100)}%"></span></div>
+        <p class="progreso-texto"><b>${hechas}</b> de ${total} etapas completadas</p>
+      </div>
       ${boton("#/proceso", "Ver el proceso completo")}`, "alt");
 
     const destacada = seccion("Galería destacada", `
-      ${galeria(D.destacadas)}
+      ${carrusel(D.destacadas, "Galería destacada")}
       <p style="margin-top:1.5rem">${boton("#/taller", "Ver todo el taller")}</p>`);
 
     const unity = seccion("La experiencia en Unity", `
@@ -198,11 +259,7 @@ const PAGINAS = {
       <p>${esc(D.exp.objetivo)}</p>
       ${boton("#/experiencia", "Conocer la experiencia")}`, "alt");
 
-    const creditos = seccion("Créditos y enlaces", `
-      <p>Conoce al equipo, las herramientas y las fuentes del proyecto.</p>
-      ${boton("#/creditos", "Ver créditos")}`);
-
-    return portada + tradicion + etapas + destacada + unity + creditos;
+    return portada + tradicion + etapas + destacada + unity;
   },
 
 
@@ -216,7 +273,16 @@ const PAGINAS = {
             <h3>${b.t}</h3>
             <p class="${b.pend ? "pend" : ""}">${b.txt}</p>
           </div>`).join("")}
-      </div>`),
+      </div>`) +
+    seccion("El nombre: Pal’ Chito", `
+      <p class="nombre-lead">${D.significado[0].txt}</p>
+      <div class="cols nombre">
+        ${D.significado.slice(1).map(b => `
+          <div>
+            <h3>${b.t}</h3>
+            <p>${b.txt}</p>
+          </div>`).join("")}
+      </div>`, "alt"),
 
 
   /* ----- PROCESO CREATIVO ----- */
@@ -250,8 +316,7 @@ const PAGINAS = {
       <div class="cols">
         <div><h3>Descripción</h3><p>${x.desc}</p></div>
         <div><h3>Objetivo de la persona jugadora</h3><p>${x.objetivo}</p></div>
-        <div><h3>Exploración y recolección</h3><p>${x.mecanica}</p></div>
-        <div><h3>Ensamblaje de la máscara</h3><p>${x.ensamblaje}</p></div>
+        <div><h3>Cómo se juega</h3><p>${x.mecanica} ${x.ensamblaje}</p></div>
       </div>`);
 
     const capturas = seccion("Capturas", galeria(x.capturas), "alt");
@@ -275,8 +340,7 @@ const PAGINAS = {
     const c = D.cultura;
 
     const tradicion = seccion("La tradición de los Parachicos", `
-      <p>${c.tradicion}</p>
-      <p class="aviso">Texto base: valídalo y amplíalo con tus fuentes antes de publicarlo.</p>`);
+      <p>${c.tradicion}</p>`);
 
     const decisiones = seccion("Tradición y decisiones creativas", `
       <p>La tradición documentada vive en las fuentes de esta página. El taller 3D es una representación estilizada, con decisiones creativas propias; no es una reproducción exacta de las prácticas artesanales.</p>`, "alt");
@@ -450,6 +514,7 @@ function dibujarPie() {
           <h3>Conecta con nosotros</h3>
           <ul>
             ${enlacesRedes}
+            <li><a href="#/experiencia">Ver la experiencia</a></li>
           </ul>
         </div>
 
@@ -487,6 +552,8 @@ function mostrarPagina() {
 
   // Dibujar contenido y menú
   $("#app").innerHTML = PAGINAS[pagina]();
+  iniciarCarruseles();
+  alinearTextos(pagina);
   dibujarMenu(pagina);
 
   // Título de la pestaña del navegador
@@ -643,6 +710,44 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") {
     mostrarImagen(indiceVisor + 1);
   }
+});
+
+// Carrusel: flechas, clic en una foto lateral, teclado y deslizar con el dedo
+document.addEventListener("click", e => {
+  const car = e.target.closest(".carrusel");
+  if (!car) return;
+  const actual = +car.dataset.i;
+
+  const flecha = e.target.closest(".car-btn");
+  if (flecha) {
+    carruselMostrar(car, actual + (flecha.classList.contains("car-prev") ? -1 : 1));
+    return;
+  }
+
+  // Clic en una foto que no es la central: la trae al centro (sin abrir el visor)
+  const item = e.target.closest(".car-item");
+  if (item && !item.classList.contains("activa")) {
+    e.stopPropagation();
+    carruselMostrar(car, [...car.querySelectorAll(".car-item")].indexOf(item));
+  }
+}, true);
+
+document.addEventListener("keydown", e => {
+  const car = e.target.closest?.(".carrusel");
+  if (!car || visor.open) return;
+  if (e.key === "ArrowLeft")  { carruselMostrar(car, +car.dataset.i - 1); e.preventDefault(); }
+  if (e.key === "ArrowRight") { carruselMostrar(car, +car.dataset.i + 1); e.preventDefault(); }
+});
+
+let carruselX = 0;
+document.addEventListener("touchstart", e => {
+  if (e.target.closest(".carrusel")) carruselX = e.touches[0].clientX;
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  const car = e.target.closest(".carrusel");
+  if (!car) return;
+  const dx = e.changedTouches[0].clientX - carruselX;
+  if (Math.abs(dx) > 40) carruselMostrar(car, +car.dataset.i + (dx < 0 ? 1 : -1));
 });
 
 // Menú móvil: abrir/cerrar con el botón hamburguesa
