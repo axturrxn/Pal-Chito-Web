@@ -7,8 +7,8 @@ DATA.exp = {
   ensamblaje: "Con las piezas reunidas, la persona ensambla la máscara.",
 
   capturas: [
-    S("Captura del entorno en Unity", "assets/unity/unity-entorno-01",  "16/9"),
-    S("Captura de la interfaz",       "assets/unity/unity-interfaz-01", "16/9")
+    S("Captura del entorno en Unity", "assets/unity/POV F.png",  "16/9"),
+    S("Captura de la interfaz",       "assets/unity/Menu.png", "16/9")
   ],
 
   // Video de la experiencia: ruta relativa al index.html (sin espacios al final)
