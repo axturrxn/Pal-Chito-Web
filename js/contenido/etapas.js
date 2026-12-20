@@ -39,7 +39,7 @@ DATA.etapas = [
     id: "modelado",
     t: "Modelado de assets en 3D",
     txt: "Máscara, mobiliario, herramientas y elementos decorativos.",
-    estado: "en-desarrollo",
+    estado: "completado",
     imgs: [ 
       S("Mesa de trabajo modelada", "assets/unity/Mesa arte.png", "4/3"),
       S("Puerta modelada", "assets/unity/Puerta.png", "4/3"),
@@ -62,14 +62,14 @@ DATA.etapas = [
     id: "entorno",
     t: "Construcción del entorno",
     txt: "Interior de cuatro paredes y patio exterior.",
-    estado: "en-desarrollo",
+    estado: "completado",
     imgs: [ S("Avance del entorno", "assets/unity/UNIITY1.png", "4/3") ]
   },
   {
     id: "unity",
     t: "Integración en Unity",
     txt: "Importación de assets, iluminación y armado de la escena.",
-    estado: "en-desarrollo",
+    estado: "completado",
     imgs: [ S("Captura de la escena en Unity", "assets/unity/UNITY", "4/3") ]
   },
   {

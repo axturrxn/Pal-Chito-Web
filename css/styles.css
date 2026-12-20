@@ -1477,3 +1477,21 @@ h3 { font-size: 1.5rem; line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) {
   .top { transition: none; }
 }
+
+
+/* Inicio: logo en la portada y secciones con imagen al lado */
+.hero .media.logo img {
+  object-fit: contain;
+  background: transparent;
+  max-height: 52vh;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45));
+}
+.hero .media.logo figcaption { text-align: center; }
+
+.dos-col { display: grid; gap: 2rem; align-items: center; }
+.dos-col .media img { max-height: 520px; object-fit: cover; border-radius: 10px; }
+.dos-col > div > :last-child { margin-bottom: 0; }
+@media (min-width: 901px) {
+  .dos-col { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; }
+  .dos-col.inversa { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}

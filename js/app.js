@@ -86,7 +86,7 @@ const media = m => {
                 src="${esc(encodeURI(m.src))}#t=0.5"></video>`
       : placeholder(m);
     const pie = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
-    return `<figure class="media">${contenido}${pie}</figure>`;
+    return `<figure class="media ${esc(m.clase || "")}">${contenido}${pie}</figure>`;
   }
   // Sin ruta: se muestra el recuadro de "falta"
   if (!m.src) return `<figure class="media">${placeholder(m)}</figure>`;
@@ -96,7 +96,7 @@ const media = m => {
   const pie = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
 
   return `
-    <figure class="media">
+    <figure class="media ${esc(m.clase || "")}">
       <img src="${esc(url)}" alt="${esc(m.alt)}" loading="lazy" data-zoom
            data-b="${esc(m.src)}" data-i="0" data-m="${esc(JSON.stringify(m))}">
       ${pie}
@@ -236,9 +236,14 @@ const PAGINAS = {
       </section>`;
 
     const tradicion = seccion("Una tradición que inspira un taller", `
-      <p>${esc(D.cultura.tradicion.split(". ").slice(0, 2).join(". ") + ".")}</p>
-      <p>El taller 3D busca acercar ese universo artesanal con una mirada propia de diseño digital.</p>
-      ${boton("#/cultura", "Ver contexto cultural")}`);
+      <div class="dos-col">
+        ${media(D.tradicionImg)}
+        <div>
+          <p>${esc(D.cultura.tradicion.split(". ").slice(0, 2).join(". ") + ".")}</p>
+          <p>El taller 3D busca acercar ese universo artesanal con una mirada propia de diseño digital.</p>
+          ${boton("#/cultura", "Ver contexto cultural")}
+        </div>
+      </div>`);
 
     const hechas = D.etapas.filter(e => e.estado == "completado").length;
     const total = D.etapas.length;
@@ -255,9 +260,14 @@ const PAGINAS = {
       <p style="margin-top:1.5rem">${boton("#/taller", "Ver todo el taller")}</p>`);
 
     const unity = seccion("La experiencia en Unity", `
-      <p>${esc(D.exp.desc)}</p>
-      <p>${esc(D.exp.objetivo)}</p>
-      ${boton("#/experiencia", "Conocer la experiencia")}`, "alt");
+      <div class="dos-col inversa">
+        <div>
+          <p>${esc(D.exp.desc)}</p>
+          <p>${esc(D.exp.objetivo)}</p>
+          ${boton("#/experiencia", "Conocer la experiencia")}
+        </div>
+        ${media(D.unityImg)}
+      </div>`, "alt");
 
     return portada + tradicion + etapas + destacada + unity;
   },
