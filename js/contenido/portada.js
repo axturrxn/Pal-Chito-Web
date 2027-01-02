@@ -9,14 +9,13 @@ DATA.hero = {
 DATA.tradicionImg = S("Parachico de Chiapa de Corzo", "assets/referencias/Parachicos.jpeg", "4/5", "Parachico de Chiapa de Corzo");
 
 // Imagen junto al texto de "La experiencia en Unity"
-DATA.unityImg = S("Vista general del videojuego", "assets/unity/Vista general.jpg", "16/9", "Vista general del videojuego");
+DATA.unityImg = S("Vista general del videojuego", "assets/unity/promo/portada.jpg", "16/9", "Vista general del videojuego");
 
 DATA.destacadas = [
-  S("Render: Patio del taller",            "assets/unity/Patio.png",   "4/3"),
-  S("Render: Pasillo del taller",                 "assets/unity/Lampara.png",      "4/3"),
-  S("Render: Patio exterior",           "assets/unity/Patio arbol.png", "4/3"),
-  S("Render: Interior del taller",        "assets/unity/Pared2.png",       "4/3"),
-  S("Render: Pabellón",                   "assets/unity/Pabellon.png",     "4/3"),
-  S("Render: Mesa de trabajo",            "assets/unity/Mesa arte.png",    "4/3"),
-  
+  S("La máscara del Parachico", "assets/unity/promo/mascara.jpg", "4/3"),
+  S("El patio del taller", "assets/unity/promo/patio.jpg", "4/3"),
+  S("La Casa Taller", "assets/unity/promo/portada.jpg", "4/3"),
+  S("La Pila de Chiapa de Corzo", "assets/unity/promo/la-pila.jpg", "4/3"),
+  S("Corredor de arcos", "assets/unity/promo/corredor-arcos.jpg", "4/3"),
+  S("Mesa de arte", "assets/unity/promo/mesa-arte.jpg", "4/3")
 ];

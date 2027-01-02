@@ -41,9 +41,9 @@ DATA.etapas = [
     txt: "Máscara, mobiliario, herramientas y elementos decorativos.",
     estado: "completado",
     imgs: [ 
-      S("Mesa de trabajo modelada", "assets/unity/Mesa arte.png", "4/3"),
+      S("Mesa de trabajo modelada", "assets/unity/promo/mesa-arte.jpg", "16/9"),
       S("Puerta modelada", "assets/unity/Puerta.png", "4/3"),
-      S("Pabellón modelado", "assets/unity/Pabellon.png", "4/3") 
+      S("Pabellón modelado", "assets/unity/promo/la-pila.jpg", "16/9") 
     ]
   },
   {
@@ -55,7 +55,7 @@ DATA.etapas = [
       S("Textura de suelo de bosque", "assets/texturas/forrest_ground_01_diff_4k.jpg", "4/3"),
       S("Textura de ladrillo rojo", "assets/texturas/red_brick_pavers_diff_4k.jpg", "4/3"),
       S("Textura de muro amarillo", "assets/texturas/yellow_stone_wall_diff_4k.jpg", "4/3"),
-      S("Texturas aplicadas en el modelo", "assets/unity/Pared1.png", "4/3") 
+      S("Texturas aplicadas en el modelo", "assets/unity/promo/corredor-arcos.jpg", "16/9") 
       ]
   },
   {
@@ -63,14 +63,14 @@ DATA.etapas = [
     t: "Construcción del entorno",
     txt: "Interior de cuatro paredes y patio exterior.",
     estado: "completado",
-    imgs: [ S("Avance del entorno", "assets/unity/UNIITY1.png", "4/3") ]
+    imgs: [ S("Avance del entorno", "assets/unity/promo/portada.jpg", "16/9") ]
   },
   {
     id: "unity",
     t: "Integración en Unity",
     txt: "Importación de assets, iluminación y armado de la escena.",
     estado: "completado",
-    imgs: [ S("Captura de la escena en Unity", "assets/unity/UNITY", "4/3") ]
+    imgs: [ S("Captura de la escena en Unity", "assets/unity/promo/patio-norte.jpg", "16/9") ]
   },
   {
     id: "pruebas",
